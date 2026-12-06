@@ -52,7 +52,7 @@ module Xmi
         klass.define_singleton_method(:root_tag) { nil }
 
         # Add tag attributes (NO xml mapping for abstract classes)
-        tags = abstract_node.search("Tag")
+        tags = abstract_node.xpath(".//Tag")
         @abstract_tags = tags
         tags.each do |tag|
           tag_name = get_tag_name(tag)
@@ -78,9 +78,9 @@ module Xmi
                          Lutaml::Model::Serializable
                        end
 
-        # Collect tags and apply types
-        tags = node.search("Tag")
-        apply_nodes = node.search("Apply")
+        # Moxml's search is plain XPath (children only); entries sit under wrappers.
+        tags = node.xpath(".//Tag")
+        apply_nodes = node.xpath(".//Apply")
 
         # Build the class
         klass = Class.new(parent_klass) do

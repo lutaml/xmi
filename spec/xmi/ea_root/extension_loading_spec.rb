@@ -24,6 +24,15 @@ RSpec.describe Xmi::EaRoot do
         expect(klasses).not_to be_empty
       end
 
+      it "gives stereotype classes their nested tag and apply-on attributes" do
+        described_class.load_extension(mdg_path)
+
+        expect(described_class::Citygml::CodeList.attributes.keys)
+          .to include(:as_dictionary, :xsd_encoding_rule, :base_class)
+        expect(described_class::Citygml::ApplicationSchema.attributes.keys)
+          .to include(:base_package, :target_namespace)
+      end
+
       it "raises if loaded twice" do
         described_class.load_extension(mdg_path)
         expect do

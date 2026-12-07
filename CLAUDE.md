@@ -23,9 +23,6 @@ bundle exec rspec spec/xmi/sparx/sparx_root_xmi2013_uml2016_spec.rb:610
 bundle exec rspec --only-failures
 bundle exec rspec --next-failure
 
-# Run against the nokogiri fallback adapter (suite default: leptris)
-XMI_XML_ADAPTER=nokogiri bundle exec rspec spec/xmi/sparx/sparx_root_citygml_rel_ns_spec.rb
-
 # Run linter with auto-correct
 bundle exec rubocop -A
 
@@ -54,7 +51,7 @@ bundle update rubocop rubocop-ast rubocop-performance rubocop-rspec rubocop-rake
 
 ### Releases
 
-Releases are dispatched through `.github/workflows/release.yml` (`workflow_dispatch` with a `next_version` input). Do not hand-edit version files or push tags — the maintainer decides the version number.
+Releases are dispatched through `.github/workflows/release.yml` (`workflow_dispatch` with a `next_version` input). Do not hand-edit version files or push tags — the maintainer decides the version number. Auto-merge is disabled on this repository: a dispatch opens a `release/vX.Y.Z` PR and waits (90 minutes) for a manual merge. Merge it once its checks are green, then dispatch `next_version=skip` to tag and publish from main.
 
 ## Architecture Overview
 
@@ -64,7 +61,7 @@ This gem converts XMI (XML Metadata Interchange) files into Ruby objects, specif
 
 - **lutaml-model**: all serializable models inherit from `Lutaml::Model::Serializable`; registers and mapping DSL come from it.
 - **moxml**: the runtime XML parser/manipulator (`Moxml.parse`, XPath, attribute access). The library never pins a global adapter on require.
-- **leptris**: the preferred test adapter and the suite default (`spec/spec_helper.rb`). Override with `XMI_XML_ADAPTER=nokogiri` for the nokogiri fallback. Runtime code must stay adapter-neutral.
+- **leptris**: the suite adapter, pinned unconditionally in `spec/spec_helper.rb`. Runtime code must stay adapter-neutral.
 
 Adapter pitfall: moxml's `xpath("Tag")` matches **children only**, while nokogiri's `search("Tag")` treated the expression as a CSS descendant selector. Use `xpath(".//Tag")` for descendants — this exact difference silently produced attribute-less generated extension classes after the moxml port (PR #118, issue #113).
 

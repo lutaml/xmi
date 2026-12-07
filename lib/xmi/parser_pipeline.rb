@@ -63,6 +63,19 @@ module Xmi
         end
       end
 
+      # Retain the source document (post encoding repair and EA xmlns
+      # rename) so an extension loaded afterwards can hydrate this
+      # root. Opted in by the Sparx door; generic and custom model
+      # parses are not retained.
+      module RetainSource
+        def self.call(ctx)
+          if ctx[:retain_source] && ctx[:root].is_a?(::Xmi::Root)
+            RetainedRoots.register(ctx[:root], ctx[:xml], ctx[:register])
+          end
+          ctx
+        end
+      end
+
       module BuildIndex
         def self.call(ctx)
           # Only the Root hierarchy carries an index; custom model
@@ -78,6 +91,7 @@ module Xmi
       Steps::RenameEaXmlnsAttribute,
       Steps::InitVersioning,
       Steps::ParseXml,
+      Steps::RetainSource,
       Steps::BuildIndex,
     ].freeze
 

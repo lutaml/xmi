@@ -225,7 +225,7 @@ because they don't carry the type+id pair that Base provides.
 - `NamespaceHandling` resolves the extension URI through `NamespaceRegistry`; unknown URIs create a dynamic namespace class under `Xmi::Namespace::Dynamic::{ModuleName}`.
 - `ExtensionLifecycle` injects each generated class into `Xmi::Sparx::Root` as a collection attribute and adds its `root_tag` as a `map_element` entry. This mutates the shared Root class — see Known Issues.
 
-`load_extension` raises if the same extension is already loaded. **Load extensions before parsing**: roots parsed beforehand are not retrofitted with the extension's elements. `unload_extension(name)` removes the module constant, the loaded-registry entry, and every attribute, accessor method, and element mapping that extension injected into `Sparx::Root`. Removal is surgical — when an injected element name shares a mapping key with a baseline rule (e.g. `CodeList` alongside `gml_code_list`), only the injected rule is removed.
+`load_extension` raises if the same extension is already loaded. **Load order is free**: roots parsed through `Sparx::Root.parse_xml` retain their source document (`Xmi::RetainedRoots`, weak references — entries vanish when the root is GC'd), and loading an extension re-parses each live retained root and copies the injected attributes onto it (a full re-parse per retained root). `unload_extension(name)` removes the module constant, the loaded-registry entry, and every attribute, accessor method, and element mapping that extension injected into `Sparx::Root`. Removal is surgical — when an injected element name shares a mapping key with a baseline rule (e.g. `CodeList` alongside `gml_code_list`), only the injected rule is removed.
 
 ### Indexing
 
@@ -288,7 +288,7 @@ map_element "Element", to: :elements, value_map: Xmi::VALUE_MAP
 
 ## Known Issues
 
-- **Extension loading is process-global:** it mutates the shared `Xmi::Sparx::Root` class (attributes, accessor methods, mappings). Load extensions before parsing; already-parsed roots are not retrofitted, and `unload_extension` reverses the injection. Concurrent load/unload and colliding generated class names are not coordinated.
+- **Extension loading is process-global:** it mutates the shared `Xmi::Sparx::Root` class (attributes, accessor methods, mappings). Load order is free — retained roots hydrate on `load_extension` — and `unload_extension` reverses the injection. Concurrent load/unload and colliding generated class names are not coordinated.
 
 - **Eclipse Papyrus UML models are not supported (issue #3).**
 

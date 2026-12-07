@@ -4,13 +4,16 @@ module Xmi
   class EaRoot
     module ExtensionLifecycle
       # Inject extension classes, attributes, and element mappings into
-      # Xmi::Sparx::Root and record what was added so unload can reverse it.
+      # Xmi::Sparx::Root and record what was added so unload can reverse
+      # it. Roots parsed before this call are hydrated from their
+      # retained source documents.
       def update_mappings(module_name)
         new_klasses = all_new_klasses(module_name)
         state = { attributes: {}, mappings: [] }
         inject_model_attributes(new_klasses, module_name, state)
         inject_model_xml_mappings(new_klasses, module_name, state)
         injected_state[module_name] = state
+        RetainedRoots.hydrate(state[:attributes].keys)
       end
 
       # Remove exactly what update_mappings added for this extension.

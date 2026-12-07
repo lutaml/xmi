@@ -20,6 +20,7 @@ module Xmi
   autoload :NamespaceDetector, "xmi/namespace_detector"
   autoload :NamespaceRegistry, "xmi/namespace_registry"
   autoload :XmiIdentity, "xmi/xmi_identity"
+  autoload :RetainedRoots, "xmi/retained_roots"
   autoload :Versioned, "xmi/versioned"
   autoload :VersionRegistry, "xmi/version_registry"
   autoload :V20110701, "xmi/v20110701"

@@ -40,13 +40,16 @@ RSpec.describe Xmi::EaRoot do
         end.to raise_error(ArgumentError)
       end
 
-      it "does not retrofit a root parsed before loading" do
+      it "hydrates a root parsed before loading" do
         xml = cached_fixture("xmi-v2-4-2-default-with-citygml.xmi")
         root = Xmi::Sparx::Root.parse_xml(xml)
 
         described_class.load_extension(mdg_path)
 
-        expect(root.code_list).to be_nil
+        expect(root.code_list).to be_instance_of(Array)
+        expect(root.code_list.first).to be_instance_of(Xmi::EaRoot::Citygml::CodeList)
+        expect(root.code_list.first.base_class)
+          .to eq("EAID_63F44B99_981E_41ba_8BF9_0B7231BD321A")
       end
 
       it "parses extension elements when loaded before parsing" do

@@ -19,7 +19,6 @@ RSpec.describe Xmi::Sparx::Root do # rubocop:disable Metrics/BlockLength
       let(:citygml_definition_xml) do
         fixtures_path("CityGML_MDG_Technology.xml")
       end
-      let!(:xmi_root_model) { described_class.parse_xml(xml_content) }
 
       context "before loading extension" do
         it "does not contain Citygml module" do
@@ -39,6 +38,11 @@ RSpec.describe Xmi::Sparx::Root do # rubocop:disable Metrics/BlockLength
         after do
           Xmi::EaRoot.unload_extension("Citygml")
         end
+
+        # Parse only after the extension is loaded: load_extension injects
+        # attributes and mappings into Root, and already-parsed roots are
+        # not retrofitted.
+        let!(:xmi_root_model) { described_class.parse_xml(xml_content) }
 
         it "contains Citygml module" do
           ea_modules = Xmi::EaRoot.constants.select do |c|

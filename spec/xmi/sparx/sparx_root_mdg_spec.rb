@@ -57,8 +57,6 @@ RSpec.describe Xmi::Sparx::Root do # rubocop:disable Metrics/BlockLength
         ]
       end
 
-      let!(:xmi_root_model) { described_class.parse_xml(xml_content) }
-
       context "before loading extension" do
         it "does not contain Mdg module" do
           ea_modules = Xmi::EaRoot.constants.select do |c|
@@ -77,6 +75,11 @@ RSpec.describe Xmi::Sparx::Root do # rubocop:disable Metrics/BlockLength
         after do
           Xmi::EaRoot.unload_extension("Iso19103")
         end
+
+        # Parse only after the extension is loaded: load_extension injects
+        # attributes and mappings into Root, and already-parsed roots are
+        # not retrofitted.
+        let!(:xmi_root_model) { described_class.parse_xml(xml_content) }
 
         it "contains Mdg module" do
           ea_modules = Xmi::EaRoot.constants.select do |c|

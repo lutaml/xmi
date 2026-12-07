@@ -66,6 +66,11 @@ xmi_root_model = Xmi::Sparx::Root.parse_xml(xml_content)
 Ruby classes and modules defined in XML file dynamically.
 Then, you can generate Ruby objects by `Xmi::Sparx::Root.parse_xml`.
 
+Load the extension before parsing documents that contain its elements.
+Already-parsed roots are not retrofitted. `Xmi::EaRoot.unload_extension`
+removes the generated module together with the attributes, accessor
+methods, and element mappings it injected into `Xmi::Sparx::Root`.
+
 === Create Extension XML File
 
 If you would like to create an extension, which allows to be loaded later, you

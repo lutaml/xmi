@@ -20,13 +20,18 @@ module Xmi
         entries[root.object_id] = Entry.new(WeakRef.new(root), xml, register)
       end
 
-      # Re-parse each live root with the extension mappings now in
-      # place and copy the named attributes onto the retained root.
-      def hydrate(attribute_names)
-        return if attribute_names.empty?
+      # Re-parse each live root whose document contains any of the
+      # extension's element names and copy the named attributes onto it.
+      # The cheap name scan keeps load_extension off documents that
+      # cannot gain anything from hydration — re-parsing every retained
+      # root OOMs large runs under memory-hungry adapters.
+      def hydrate(attribute_names, element_names)
+        return if attribute_names.empty? || element_names.empty?
 
+        pattern = element_pattern(element_names)
         each_live_entry do |root, xml, register|
           next unless root.is_a?(::Xmi::Sparx::Root)
+          next unless xml.match?(pattern)
 
           fresh = parse(xml, root.class, register)
           attribute_names.each do |name|
@@ -63,6 +68,14 @@ module Xmi
         return root_class.from_xml(xml, register: register) if register
 
         VersionRegistry.parse_with_detected_version(xml, root_class)
+      end
+
+      # Local names with an optional namespace prefix: documents write
+      # extension elements as <CityGML:CodeList> while the mapping is
+      # declared by local name.
+      def element_pattern(names)
+        alternation = names.uniq.map { |name| Regexp.escape(name) }.join("|")
+        Regexp.new("<(?:[\\w.-]+:)?(?:#{alternation})(?=[\\s/>])")
       end
     end
   end

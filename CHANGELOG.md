@@ -33,8 +33,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Extension lifecycle: `Xmi::EaRoot.load_extension` now hydrates
   roots parsed beforehand — parsed Sparx roots retain their source
   document (weak references, released when the root is
-  garbage-collected), and loading an extension re-parses them with
-  the injected mappings. `Xmi::EaRoot.unload_extension` removes the
+  garbage-collected), and loading an extension re-parses the retained
+  documents that contain the extension's element names with the
+  injected mappings. `Xmi::EaRoot.unload_extension` removes the
   attributes, accessor methods, and element mappings injected into
   `Xmi::Sparx::Root`, preserving baseline rules that share an element
   name (e.g. `gml_code_list` alongside an extension's `CodeList`).

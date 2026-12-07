@@ -52,6 +52,23 @@ RSpec.describe Xmi::EaRoot do
           .to eq("EAID_63F44B99_981E_41ba_8BF9_0B7231BD321A")
       end
 
+      it "hydrates only documents containing the extension elements" do
+        xml = cached_fixture("xmi-v2-4-2-default-with-citygml.xmi")
+        matching_root = Xmi::Sparx::Root.parse_xml(xml)
+        plain_xml = <<~XML
+          <xmi:XMI xmlns:xmi="http://www.omg.org/spec/XMI/20131001"
+                   xmlns:uml="http://www.omg.org/spec/UML/20131001">
+            <uml:Model xmi:id="m1" name="Plain"/>
+          </xmi:XMI>
+        XML
+        plain_root = Xmi::Sparx::Root.parse_xml(plain_xml)
+
+        described_class.load_extension(mdg_path)
+
+        expect(matching_root.code_list).to be_instance_of(Array)
+        expect(plain_root.code_list).to be_nil
+      end
+
       it "parses extension elements when loaded before parsing" do
         described_class.load_extension(mdg_path)
         xml = cached_fixture("xmi-v2-4-2-default-with-citygml.xmi")

@@ -13,7 +13,8 @@ module Xmi
         inject_model_attributes(new_klasses, module_name, state)
         inject_model_xml_mappings(new_klasses, module_name, state)
         injected_state[module_name] = state
-        RetainedRoots.hydrate(state[:attributes].keys)
+        element_names = state[:mappings].map { |_key, rule| rule.name }
+        RetainedRoots.hydrate(state[:attributes].keys, element_names)
       end
 
       # Remove exactly what update_mappings added for this extension.

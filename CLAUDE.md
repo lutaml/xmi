@@ -23,8 +23,8 @@ bundle exec rspec spec/xmi/sparx/sparx_root_xmi2013_uml2016_spec.rb:610
 bundle exec rspec --only-failures
 bundle exec rspec --next-failure
 
-# Run against the preferred XML adapter (suite default: nokogiri fallback)
-XMI_XML_ADAPTER=leptris bundle exec rspec spec/xmi/sparx/sparx_root_citygml_rel_ns_spec.rb
+# Run against the nokogiri fallback adapter (suite default: leptris)
+XMI_XML_ADAPTER=nokogiri bundle exec rspec spec/xmi/sparx/sparx_root_citygml_rel_ns_spec.rb
 
 # Run linter with auto-correct
 bundle exec rubocop -A
@@ -64,7 +64,7 @@ This gem converts XMI (XML Metadata Interchange) files into Ruby objects, specif
 
 - **lutaml-model**: all serializable models inherit from `Lutaml::Model::Serializable`; registers and mapping DSL come from it.
 - **moxml**: the runtime XML parser/manipulator (`Moxml.parse`, XPath, attribute access). The library never pins a global adapter on require.
-- **leptris**: the preferred test adapter. Run the suite with `XMI_XML_ADAPTER=leptris`. `spec/spec_helper.rb` currently defaults to nokogiri as the fallback/reference adapter; `XMI_XML_ADAPTER` overrides. Runtime code must stay adapter-neutral.
+- **leptris**: the preferred test adapter and the suite default (`spec/spec_helper.rb`). Override with `XMI_XML_ADAPTER=nokogiri` for the nokogiri fallback. Runtime code must stay adapter-neutral.
 
 Adapter pitfall: moxml's `xpath("Tag")` matches **children only**, while nokogiri's `search("Tag")` treated the expression as a CSS descendant selector. Use `xpath(".//Tag")` for descendants — this exact difference silently produced attribute-less generated extension classes after the moxml port (PR #118, issue #113).
 

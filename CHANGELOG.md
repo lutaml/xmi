@@ -30,6 +30,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Extension lifecycle: `Xmi::EaRoot.load_extension` now hydrates
+  roots parsed beforehand — parsed Sparx roots retain their source
+  document (weak references, released when the root is
+  garbage-collected), and loading an extension re-parses the retained
+  documents that contain the extension's element names with the
+  injected mappings. `Xmi::EaRoot.unload_extension` removes the
+  attributes, accessor methods, and element mappings injected into
+  `Xmi::Sparx::Root`, preserving baseline rules that share an element
+  name (e.g. `gml_code_list` alongside an extension's `CodeList`).
+  The CityGML and ISO 19103 specs parse after loading, so they no
+  longer depend on mappings leaked from earlier examples.
+  Fixes #113 and #122
 - Gemspec: restore the optimistic `~> 0.8.17` constraint on
   `lutaml-model`. The `< 0.8.20` cap added in 0.7.2 protected against
   the 0.8.20 release, but that release has been yanked from

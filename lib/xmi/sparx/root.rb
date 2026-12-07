@@ -33,7 +33,7 @@ module Xmi
         # @see Xmi.parse
         def parse_xml(xml_content)
           ctx = ParserPipeline.run(
-            { xml: xml_content, root_class: self },
+            { xml: xml_content, root_class: self, retain_source: true },
           )
           ctx[:root]
         end

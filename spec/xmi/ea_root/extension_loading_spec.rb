@@ -39,6 +39,43 @@ RSpec.describe Xmi::EaRoot do
           described_class.load_extension(mdg_path)
         end.to raise_error(ArgumentError)
       end
+
+      it "hydrates a root parsed before loading" do
+        xml = cached_fixture("xmi-v2-4-2-default-with-citygml.xmi")
+        root = Xmi::Sparx::Root.parse_xml(xml)
+
+        described_class.load_extension(mdg_path)
+
+        expect(root.code_list).to be_instance_of(Array)
+        expect(root.code_list.first).to be_instance_of(Xmi::EaRoot::Citygml::CodeList)
+        expect(root.code_list.first.base_class)
+          .to eq("EAID_63F44B99_981E_41ba_8BF9_0B7231BD321A")
+      end
+
+      it "hydrates only documents containing the extension elements" do
+        xml = cached_fixture("xmi-v2-4-2-default-with-citygml.xmi")
+        matching_root = Xmi::Sparx::Root.parse_xml(xml)
+        plain_xml = <<~XML
+          <xmi:XMI xmlns:xmi="http://www.omg.org/spec/XMI/20131001"
+                   xmlns:uml="http://www.omg.org/spec/UML/20131001">
+            <uml:Model xmi:id="m1" name="Plain"/>
+          </xmi:XMI>
+        XML
+        plain_root = Xmi::Sparx::Root.parse_xml(plain_xml)
+
+        described_class.load_extension(mdg_path)
+
+        expect(matching_root.code_list).to be_instance_of(Array)
+        expect(plain_root.code_list).to be_nil
+      end
+
+      it "parses extension elements when loaded before parsing" do
+        described_class.load_extension(mdg_path)
+        xml = cached_fixture("xmi-v2-4-2-default-with-citygml.xmi")
+        root = Xmi::Sparx::Root.parse_xml(xml)
+
+        expect(root.code_list).to be_instance_of(Array)
+      end
     end
 
     context "with ISO19103 MDG" do
@@ -95,18 +132,46 @@ RSpec.describe Xmi::EaRoot do
   end
 
   describe ".unload_extension" do
+    let(:mdg_path) { fixtures_path("CityGML_MDG_Technology.xml") }
+
+    after do
+      described_class.unload_extension("Citygml") if described_class.extension_loaded?("Citygml")
+    end
+
     it "removes the module" do
-      mdg_path = fixtures_path("CityGML_MDG_Technology.xml")
       described_class.load_extension(mdg_path)
       described_class.unload_extension("Citygml")
       expect(described_class.const_defined?(:Citygml)).to be false
     end
 
     it "clears tracking" do
-      mdg_path = fixtures_path("CityGML_MDG_Technology.xml")
       described_class.load_extension(mdg_path)
       described_class.unload_extension("Citygml")
       expect(described_class.extension_loaded?("Citygml")).to be false
+    end
+
+    it "removes injected attributes and accessor methods" do
+      described_class.load_extension(mdg_path)
+
+      expect(Xmi::Sparx::Root.attributes).to have_key(:code_list)
+      expect(Xmi::Sparx::Root.instance_methods(false)).to include(:code_list)
+
+      described_class.unload_extension("Citygml")
+
+      expect(Xmi::Sparx::Root.attributes).not_to have_key(:code_list)
+      expect(Xmi::Sparx::Root.instance_methods(false)).not_to include(:code_list)
+    end
+
+    it "removes injected mappings but keeps baseline rules on the same element" do
+      described_class.load_extension(mdg_path)
+      targets_after_load = Xmi::Sparx::Root.mappings[:xml].elements.map(&:to)
+      expect(targets_after_load).to include(:code_list, :gml_code_list)
+
+      described_class.unload_extension("Citygml")
+
+      targets_after_unload = Xmi::Sparx::Root.mappings[:xml].elements.map(&:to)
+      expect(targets_after_unload).not_to include(:code_list)
+      expect(targets_after_unload).to include(:gml_code_list)
     end
   end
 

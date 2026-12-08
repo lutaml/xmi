@@ -3,11 +3,9 @@
 require_relative "../lib/xmi"
 require_relative "fixtures"
 
-# The adapter under test is explicit: leptris is the preferred adapter
-# for this suite. The runtime library itself uses moxml and never pins
-# a global adapter. Override with XMI_XML_ADAPTER=nokogiri to run the
-# suite against the nokogiri fallback adapter.
-Lutaml::Model::Config.xml_adapter_type = (ENV["XMI_XML_ADAPTER"] || "leptris").to_sym
+# The adapter under test is explicit: leptris is the suite adapter.
+# The runtime library itself uses moxml and never pins a global adapter.
+Lutaml::Model::Config.xml_adapter_type = :leptris
 
 RSpec.configure do |config|
   # Enable flags like --only-failures and --next-failure

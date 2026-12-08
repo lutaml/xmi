@@ -30,6 +30,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Gemspec: restore the optimistic `~> 0.8.17` constraint on
+  `lutaml-model`. The `< 0.8.20` cap added in 0.7.2 protected against
+  the 0.8.20 release, but that release has been yanked from
+  RubyGems — the cap is obsolete. A regression test in
+  `spec/xmi_gemspec_spec.rb` pins the constraint so the cap does not
+  silently come back
+
+### Added
+
+- Spec coverage for `Xmi::Sparx::Element::ExtendedProperties` (schema,
+  `associationclass` round-trip, literal EA attribute spelling)
+
+## [0.7.13] - 2026-12-07
+
+### Fixed
+
 - Extension lifecycle: `Xmi::EaRoot.load_extension` now hydrates
   roots parsed beforehand — parsed Sparx roots retain their source
   document (weak references, released when the root is
@@ -42,17 +58,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   The CityGML and ISO 19103 specs parse after loading, so they no
   longer depend on mappings leaked from earlier examples.
   Fixes #113 and #122
-- Gemspec: restore the optimistic `~> 0.8.17` constraint on
-  `lutaml-model`. The `< 0.8.20` cap added in 0.7.2 protected against
-  the 0.8.20 release, but that release has been yanked from
-  RubyGems — the cap is obsolete. A regression test in
-  `spec/xmi_gemspec_spec.rb` pins the constraint so the cap does not
-  silently come back
-
-### Added
-
-- Spec coverage for `Xmi::Sparx::Element::ExtendedProperties` (schema,
-  `associationclass` round-trip, literal EA attribute spelling)
 
 ## [0.7.1] - 2026-08-25
 

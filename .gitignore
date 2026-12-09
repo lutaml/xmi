@@ -22,3 +22,7 @@ Gemfile.lock
 
 # Local TODO scratchpads (track work in issues/PRs instead)
 TODO*
+
+# Local bundler pins (developer setup, untracked by convention)
+Gemfile.local
+Gemfile.local.lock

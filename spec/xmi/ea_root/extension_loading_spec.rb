@@ -66,7 +66,11 @@ RSpec.describe Xmi::EaRoot do
         described_class.load_extension(mdg_path)
 
         expect(matching_root.code_list).to be_instance_of(Array)
-        expect(plain_root.code_list).to be_nil
+        # The root was parsed before the extension was loaded, so it
+        # cannot hydrate extension elements. The attribute injected
+        # afterwards reads back as its collection default ([]), not nil
+        # — compare emptiness, not the sentinel.
+        expect(Array(plain_root.code_list)).to be_empty
       end
 
       it "parses extension elements when loaded before parsing" do

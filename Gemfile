@@ -10,6 +10,8 @@ gem "benchmark-ips"
 gem "canon"
 # lutaml serializes documents that carry prolog comments through nokogiri
 # (the leptris engine cannot emit them); the specs exercise that path.
+# Specs only: end users serializing such documents need nokogiri themselves
+# until lutaml/moxml declare it.
 gem "nokogiri"
 gem "rake"
 gem "rspec"

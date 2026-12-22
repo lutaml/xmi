@@ -8,6 +8,9 @@ gemspec
 gem "benchmark"
 gem "benchmark-ips"
 gem "canon"
+# lutaml serializes documents that carry prolog comments through nokogiri
+# (the leptris engine cannot emit them); the specs exercise that path.
+gem "nokogiri"
 gem "rake"
 gem "rspec"
 gem "rubocop"

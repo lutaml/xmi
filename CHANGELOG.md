@@ -31,7 +31,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Gemspec: restore the optimistic `~> 0.8.17` constraint on
-  `lutaml-model`. The `< 0.8.20` cap added in 0.7.2 protected against
+  `lutaml`. The `< 0.8.20` cap added in 0.7.2 protected against
   the 0.8.20 release, but that release has been yanked from
   RubyGems — the cap is obsolete. A regression test in
   `spec/xmi_gemspec_spec.rb` pins the constraint so the cap does not
@@ -91,12 +91,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `OwnedParameter#type` keeps its xmi-namespaced mapping, and the
   limitation is now stated in the code and pinned by specs.
   `xmi:type` is the XMI metaclass discriminator and `type` is Sparx's
-  classifier reference — two different attributes. lutaml-model matches
+  classifier reference — two different attributes. lutaml matches
   by local name, so it collapses them into one slot and only the last
   one read survives re-serialization. Keeping the slot namespaced
   preserves the discriminator; restoring Sparx's classifier reference is
   the Sparx exporter's job. Modelling both needs namespace-disjoint
-  attribute deserialization upstream (lutaml-model#744).
+  attribute deserialization upstream (lutaml#744).
 
 ## [0.6.2] - 2026-07-18
 
@@ -133,7 +133,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - `Xmi::Uml::Component` subclass for `<packagedElement xmi:type="uml:Component">` (UML 2.5 §12.3)
 - `uml:Component` entry in `PACKAGED_ELEMENT_POLYMORPHIC_MAP`
-- Polymorphic dispatch fallback: unknown or missing `xmi:type` resolves to the abstract base class via `Hash` default value, avoiding the lutaml-model `Object.const_get(nil)` `TypeError` on real Sparx XMI containing types not yet modelled
+- Polymorphic dispatch fallback: unknown or missing `xmi:type` resolves to the abstract base class via `Hash` default value, avoiding the lutaml `Object.const_get(nil)` `TypeError` on real Sparx XMI containing types not yet modelled
 
 ### Added
 

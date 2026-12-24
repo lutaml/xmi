@@ -33,7 +33,7 @@ Gem::Specification.new do |spec|
   spec.required_ruby_version = ">= 3.0.0"
 
   # OwnedParameter's namespace-disjoint xmi:type vs type slots need
-  # lutaml-model >= 0.8.53 (attribute parsing by (URI, local name)).
+  # lutaml >= 0.8.53 (attribute parsing by (URI, local name)).
   spec.add_dependency "lutaml", "~> 0.12.20"
   spec.add_dependency "moxml", "~> 0.6.55"
 end

@@ -9,7 +9,7 @@ module Xmi
     # removes that duplication — subclasses declare only their unique
     # attributes and `root` element name.
     #
-    # Verified via spike: lutaml-model inherits attribute declarations,
+    # Verified via spike: lutaml inherits attribute declarations,
     # namespace, and map_attribute lines from the parent's `xml do` block.
     # Subclasses override `root` and add their own attributes/mappings.
     #

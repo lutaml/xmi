@@ -42,7 +42,7 @@ RSpec.describe Xmi::Sparx::Root do # rubocop:disable Metrics/BlockLength
       end
 
       let(:expect_orig_xml_mapping) do
-        # In lutaml-model 0.8+, element mappings use the class's default namespace
+        # In lutaml 0.8+, element mappings use the class's default namespace
         # when no explicit namespace is set. The type's namespace is resolved at
         # runtime during parsing, not stored on the mapping.
         %w[
@@ -126,7 +126,7 @@ RSpec.describe Xmi::Sparx::Root do # rubocop:disable Metrics/BlockLength
         end
 
         it "containses new xml mapping" do
-          # In lutaml-model 0.8+, element mappings use the class's default namespace
+          # In lutaml 0.8+, element mappings use the class's default namespace
           # Check that the element names exist in the mappings
           expected_mdg_klasses.each do |k|
             next if k == :GI_Element

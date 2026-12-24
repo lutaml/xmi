@@ -7,7 +7,7 @@ require "xmi"
 # These lock in the graceful-fallback behavior: when the polymorphic
 # dispatch cannot resolve a class (unknown or missing xmi:type), it
 # falls back to the abstract base class (ValueSpecification) via the
-# class_map's Hash default_proc. This avoids the upstream lutaml-model
+# class_map's Hash default_proc. This avoids the upstream lutaml
 # `Object.const_get(nil)` TypeError that crashed parsing on real Sparx
 # XMI containing types we haven't modelled.
 #

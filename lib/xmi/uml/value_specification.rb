@@ -29,7 +29,7 @@ module Xmi
     # OwnedEnd#upper_value/#lower_value/#default_value,
     # OwnedParameter#upper_value/#lower_value/#default_value.
     #
-    # The literal class names are string form because lutaml-model's
+    # The literal class names are string form because lutaml's
     # resolve_polymorphic_class calls Object.const_get on the value.
     #
     # Fallback contract: an unknown `xmi:type` resolves to
@@ -40,7 +40,7 @@ module Xmi
     #
     # Two paths land at the base (see PACKAGED_ELEMENT_POLYMORPHIC_MAP
     # for the full rationale): missing discriminator short-circuits via
-    # lutaml-model's `polymorphic_map_defined?`; unknown discriminator
+    # lutaml's `polymorphic_map_defined?`; unknown discriminator
     # hits the Hash default value.
     VALUE_SPECIFICATION_POLYMORPHIC_MAP = {
       attribute: "xmi:type",

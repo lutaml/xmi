@@ -32,7 +32,7 @@ module Xmi
       # xmlns as a namespace declaration, so without renaming, the
       # value is silently dropped. Restored from the original
       # replace_ea_xmlns preprocessing (commit 8da3bfb), which was
-      # lost in the lutaml-model 0.8 upgrade.
+      # lost in the lutaml 0.8 upgrade.
       module RenameEaXmlnsAttribute
         EA_XMLNS_TAG = %r{(<(?:GML|CityGML):ApplicationSchema[^>]*?)xmlns="([^"]*)"}
 

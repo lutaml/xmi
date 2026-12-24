@@ -12,7 +12,7 @@ module Xmi
       #                               (no namespace)
       # Unprefixed attributes never take a default namespace, so the
       # pair is (URI, local)-identified and both slots survive a
-      # round trip. Requires lutaml-model >= 0.8.53 (namespace-disjoint
+      # round trip. Requires lutaml >= 0.8.53 (namespace-disjoint
       # attribute parsing; earlier versions match by local name only
       # and collapse the two into one slot, last occurrence wins).
       attribute :type, ::Xmi::Type::XmiType

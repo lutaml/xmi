@@ -9,7 +9,7 @@ module Xmi
     #
     # Fallback contract: an unknown `xmi:type` resolves to
     # `Xmi::Uml::PackagedElement` (the union-bag base) via the
-    # class_map's Hash default value. This avoids the lutaml-model
+    # class_map's Hash default value. This avoids the lutaml
     # `Object.const_get(nil)` TypeError when a Sparx XMI emits a
     # type we haven't modelled yet, at the cost of treating the
     # element as generic. polymorphic_map_contract_spec and
@@ -17,7 +17,7 @@ module Xmi
     # behavior.
     #
     # Two paths land at the base:
-    # 1. Missing discriminator — lutaml-model's
+    # 1. Missing discriminator — lutaml's
     #    `polymorphic_map_defined?` (lib/lutaml/model/attribute.rb)
     #    short-circuits and returns the declared attribute type
     #    (`PackagedElement`). The class_map default is not consulted.

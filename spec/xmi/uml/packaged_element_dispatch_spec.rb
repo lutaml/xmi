@@ -68,7 +68,7 @@ RSpec.describe "PackagedElement polymorphic dispatch" do
   describe "unknown xmi:type robustness" do
     # Polymorphic dispatch with unknown discriminator falls back to
     # PackagedElement (the union-bag base) via the class_map's
-    # Hash default value. Avoids the lutaml-model `Object.const_get(nil)`
+    # Hash default value. Avoids the lutaml `Object.const_get(nil)`
     # TypeError when Sparx XMI emits a type we haven't modelled yet.
     it "falls back to PackagedElement for unknown xmi:type" do
       xml = doc_with(%(<packagedElement xmi:type="uml:SomethingNew" xmi:id="X1" name="mystery"/>))

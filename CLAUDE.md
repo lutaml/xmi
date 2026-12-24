@@ -59,7 +59,7 @@ This gem converts XMI (XML Metadata Interchange) files into Ruby objects, specif
 
 ### Core Dependencies
 
-- **lutaml-model**: all serializable models inherit from `Lutaml::Model::Serializable`; registers and mapping DSL come from it.
+- **lutaml**: all serializable models inherit from `Lutaml::Model::Serializable`; registers and mapping DSL come from it.
 - **moxml**: the runtime XML parser/manipulator (`Moxml.parse`, XPath, attribute access). The library never pins a global adapter on require.
 - **leptris**: the suite adapter, pinned unconditionally in `spec/spec_helper.rb`. Runtime code must stay adapter-neutral.
 
@@ -167,7 +167,7 @@ Concrete UML classes inherit from `Xmi::Uml::Base`, which carries
 the shared boilerplate (`skip_reference_registration`, `type` and
 `id` attrs, UML namespace, and their `map_attribute` lines).
 Subclasses declare only their unique attributes and the `root`
-element name. Verified via spike: lutaml-model inherits `xml do`
+element name. Verified via spike: lutaml inherits `xml do`
 block contents (namespace + map_attribute) from the parent class.
 
 UML Diagram Interchange elements (Bounds, Waypoint, Diagram,
@@ -230,7 +230,7 @@ The pipeline's `BuildIndex` step calls `build_index` on any `Xmi::Root` result; 
 
 ### Polymorphic Dispatch
 
-Two situations use lutaml-model's polymorphic dispatch on `xmi:type`:
+Two situations use lutaml's polymorphic dispatch on `xmi:type`:
 
 - `PackagedElement.packaged_element` (and `UmlModel.packaged_element`, plus `nested_classifier` — EA nests child classifiers inside a Class) — dispatches to typed subclasses (`UmlClass`, `Association`, `Interface`, `InstanceSpecification`, etc.). Map: `Xmi::Uml::PACKAGED_ELEMENT_POLYMORPHIC_MAP` in `lib/xmi/uml/packaged_element.rb`.
 - `Slot.value`, `OwnedAttribute.upper_value`/`lower_value`/`default_value`, `OwnedEnd.upper_value`/`lower_value`/`default_value`, `OwnedParameter.upper_value`/`lower_value`/`default_value` — dispatch to ValueSpecification subclasses (`OpaqueExpression`, `LiteralString`, `LiteralInteger`, etc.). Map: `Xmi::Uml::VALUE_SPECIFICATION_POLYMORPHIC_MAP` in `lib/xmi/uml/value_specification.rb`.
@@ -289,9 +289,9 @@ map_element "Element", to: :elements, value_map: Xmi::VALUE_MAP
 
 - **Eclipse Papyrus UML models are not supported (issue #3).**
 
-- **Namespace-disjoint attribute deserialization** is not supported under element-level namespaces in lutaml-model: same-local-name attributes in different namespaces collapse into one model slot, document-order dependent (last spelling wins). This affects modelling `xmi:type` (the XMI discriminator) and unprefixed `type` (Sparx's classifier reference) as separate attributes on one element — see the class docstring on `OwnedParameter`. Tracked in lutaml-model#758 with a repro; `spec/xmi/uml/owned_parameter_spec.rb` pins the current behavior in both input orders.
+- **Namespace-disjoint attribute deserialization** is not supported under element-level namespaces in lutaml: same-local-name attributes in different namespaces collapse into one model slot, document-order dependent (last spelling wins). This affects modelling `xmi:type` (the XMI discriminator) and unprefixed `type` (Sparx's classifier reference) as separate attributes on one element — see the class docstring on `OwnedParameter`. Tracked in lutaml#758 with a repro; `spec/xmi/uml/owned_parameter_spec.rb` pins the current behavior in both input orders.
 
-- **The `lutaml-model` gemspec constraint is pinned by `spec/xmi_gemspec_spec.rb`** — changing the dependency range is a deliberate act that updates that spec.
+- **The `lutaml` gemspec constraint is pinned by `spec/xmi_gemspec_spec.rb`** — changing the dependency range is a deliberate act that updates that spec.
 
 - **Docs drift:** `README.adoc`'s "Namespace Normalization" section and `docs/migration.md` / `docs/versioning.md` describe obsolete behavior — rewriting namespace URIs to 20131001, and a `Xmi::Sparx::Root.parse_xml_with_versioning` method that does not exist. The implemented model is per-version registers with fallback chains (`lib/xmi/version_registry.rb`); trust the code and this file.
 

@@ -9,7 +9,7 @@ This Ruby object mapper is a module designed to convert XMI (XML Metadata Interc
 === Requirements
 
 * Ruby 3.0 or later
-* lutaml-model 0.8.0 or later (for `Lutaml::Xml::Namespace` support)
+* lutaml 0.8.0 or later (for `Lutaml::Xml::Namespace` support)
 
 === Installing the gem
 

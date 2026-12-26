@@ -1,5 +1,5 @@
 # frozen_string_literal: true
 
 module Xmi
-  VERSION = "0.7.19"
+  VERSION = "0.7.20"
 end

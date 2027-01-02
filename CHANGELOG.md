@@ -27,6 +27,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   values + the four element mappings) from the new
   `Xmi::Uml::ValueSpecs` base; serialized element order is pinned to
   EA parity (type, lowerValue, upperValue)
+- Dependencies: raise `moxml` to `~> 0.7` and `lutaml` to `~> 0.12`
+  (moxml 0.7.1, lutaml 0.12.90)
 
 ### Fixed
 
